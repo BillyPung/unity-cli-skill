@@ -14,6 +14,8 @@ unity command --project-path <absolute-project> editor status --help
 
 CLI 1.0.1 adds the full `path` to each command in JSON and NDJSON catalogs. Read the field when present and account for its absence when supporting older versions.
 
+CLI 1.2 adds `data.schemaVersion` to the JSON catalog. Check it before parsing, and read declared choices and required options when present. In CLI 1.2's `shell --protocol ndjson`, read the `data` field for the result of `command ...`.
+
 `unity completion <shell>` prints the completion script for the chosen shell. CLI 1.0 completions can offer connected Editor commands and their parameters, including in `unity shell`. Regenerate an older script when completion setup is requested; review its installation destination rather than changing shell profiles during an unrelated task.
 
 In CLI 1.0.1, run `unity completion <shell>` without a machine format when saving the raw script. JSON and NDJSON now wrap the output, with the shell and script in `data.shell` and `data.script`.
@@ -42,4 +44,4 @@ CLI 1.1 exits 2 for an unsupported client or an unavailable `--local` configurat
 
 These executable tools differ from this repository's instruction-only marketplace plugin and Unity's own coding-agent plugin. Do not use `unity plugin install` to install this skill or replace it through `unity setup` as an incidental remediation. Use the host's [native marketplace update instructions](https://github.com/BillyPung/unity-cli-skill#update).
 
-Command flags were checked with local 1.0.0 help. The 1.0.1 changes follow Unity's release notes. Live Editor/MCP client validation is pending. [CLI reference](https://docs.unity.com/en-us/unity-cli/unity-cli-reference) · [CLI 1.0.1 release notes](https://docs.unity.com/en-us/unity-cli/release-notes/2026/november#1.0.1)
+See the [CLI reference](https://docs.unity.com/en-us/unity-cli/unity-cli-reference), [CLI 1.0.1 release notes](https://docs.unity.com/en-us/unity-cli/release-notes/2026/november#1.0.1) and [December CLI release notes](https://docs.unity.com/en-us/unity-cli/release-notes/2026/december). Live MCP client validation is pending.

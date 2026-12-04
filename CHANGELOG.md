@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.8.0 — 2026-12-04
+
+- Add a Git restore workflow that unloads the target scene before the file changes, then reopens it directly in Unity.
+- Verify installed CLI 1.3.0 and the Pipeline 1.0.1 registry baseline. Confirm scene command help and inventory in a live Editor.
+- Document CLI 1.2 and 1.3 changes to Editor diagnostics, CI generation, preflight, and cloud build validation.
+
 ## 1.7.0 — 2026-11-27
 
 - Document Unity CLI 1.1.0 from Unity's update feed and CLI changelog. The installed CLI reported 1.0.0.

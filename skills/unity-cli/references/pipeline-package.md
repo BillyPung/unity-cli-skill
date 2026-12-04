@@ -2,7 +2,7 @@
 
 Documentation baseline is `com.unity.pipeline` 1.0.1. Live commands require a compatible Unity 6+ Editor and a compiled package. Check the 6000.5.0–6000.5.2 compatibility exception and any feature-specific Editor requirements. Preserve existing project pins. Runtime Pipeline remains experimental for desktop Players.
 
-The live registry confirmed 1.0.1 as latest on 2026-11-27. This patch fixes `EditorApplication.delayCall` processing when Auto Tick is enabled and the Editor is unfocused or minimized. Live Editor/Player validation is pending. [Versions and setup](versions-and-setup.md) · [Pipeline changelog](https://docs.unity3d.com/Packages/com.unity.pipeline@1.0/changelog/CHANGELOG.html)
+The live registry confirmed 1.0.1 as latest on 2026-12-04. This patch fixes `EditorApplication.delayCall` processing when Auto Tick is enabled and the Editor is unfocused or minimized. Live Editor/Player validation is pending. [Versions and setup](versions-and-setup.md) · [Pipeline changelog](https://docs.unity3d.com/Packages/com.unity.pipeline@1.0/changelog/CHANGELOG.html)
 
 ## Installation and discovery
 
@@ -42,6 +42,8 @@ Put Pipeline arguments after `--` to prevent collisions with CLI flags. In the 1
 - CLI 1.1 can discover Editors launched without `-projectPath`. It waits through script reload or Play Mode entry within the requested timeout. `EDITOR_NOT_READY` indicates the Pipeline server did not come back in time. Check the target's readiness and any modal blocker.
 - If the Editor drops the connection before replying, `unity command` reports `EDITOR_CONNECTION_LOST` with exit 6. The command may have run. Check the expected state or poll the existing job before resubmitting a write.
 - Exit 18 means a modal dialog blocked the command. Inspect `status --until-ready --format json` for `blockedBy` on the intended project. A streamed JSON/NDJSON reply may still say `EDITOR_TIMEOUT`, so use the exit code to distinguish a modal block from ordinary timeout 14. Inspect the prompt and its effect before answering or retrying.
+
+CLI 1.2 recognizes more modal dialogs on macOS and Linux. Check the Editor's capabilities before using a dialog command. CLI 1.3's `unity command editor dialog`, `editor dialog answer` and `editor lifecycle` use the Unity 7 Editor endpoint. In JSON and NDJSON a successful JSON response passes the Editor payload in `data`. A text response or failure can still use the `endpoint`/`exitCode`/`output` wrapper. Pipeline 1.0.1 does not provide `editor.dialog answer` or `editor.dialog dismiss`. Preserve the meaning of each prompt. For external scene changes, prevent the modal beforehand with the [scene restore workflow](scene-restore.md).
 
 [CLI 1.1.0 changelog](https://public-cdn.cloud.unity3d.com/hub/prod/cli/1.1.0/CHANGELOG.md)
 

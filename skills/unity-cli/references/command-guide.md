@@ -96,3 +96,13 @@ Sources: [CLI reference](https://docs.unity.com/en-us/unity-cli/unity-cli-refere
 - Use `pipeline automation pipelines validate` to check a pipeline JSON without saving or starting a job. `pipelines run` starts a job. CLI 1.1 also adds draft version, action, event and schedule operations. Treat publishing, visibility changes, deletions, and signing credential generation/uploads as separate changes with their own scope. Preview or validate the draft before applying the requested cloud operation.
 
 [CLI 1.1.0 changelog](https://public-cdn.cloud.unity3d.com/hub/prod/cli/1.1.0/CHANGELOG.md)
+
+## CLI 1.2 and 1.3 changes
+
+- `unity preflight --format json` checks sign-in, organizations, licensing, installed Editors and terms. Read the individual sections. Exit 0 can include a missing license or signed-out account. Exit 19 means some sections could not be read and exit 6 means none could be read.
+- CLI 1.2 adds `data.schemaVersion` to the JSON command catalog, along with choices and required options. Prefer grouped Pipeline command names in new scripts. The 1.2 CLI warns for deprecated flat names when it recognizes a grouped name for the package. `UNITY_CLI_DEPRECATIONS=error` can turn recognized deprecated CLI usage into exit 2 / `DEPRECATED_USAGE` in CI.
+- With CLI 1.2+, Cloud Build and Pipeline Automation classify HTTP 5xx as exit 6 / `AUTOMATION_SERVER_ERROR`. Exit 7 / `NETWORK_UNREACHABLE` covers connection failures, timeouts and 408/429. Use the response code and the operation's idempotency when deciding whether to retry.
+- CLI 1.3 checks Cloud Build target create and update bodies before sending a request. Bad fields now produce exit 2 and `data.fields`. Use `--dry-run` for target creates, target updates and project updates to see the validated body without signing in. A target update preview omits fields the CLI would read from the saved target before sending. Replace masked values or unsupported fields in the input. Keep authentication and upload limited to the requested changes.
+- CLI 1.3's `doctor` checks service access through the configured proxy, and its JSON omits `auth.name` and `auth.email`. Use `auth status` when the task needs the account identity. Proxy diagnostics distinguish authentication, rejection, TLS trust and timeout failures.
+
+[December CLI release notes](https://docs.unity.com/en-us/unity-cli/release-notes/2026/december)

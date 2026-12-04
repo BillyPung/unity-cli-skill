@@ -1,11 +1,11 @@
 # Versions, installation and updates
 
-## Checked state on 2026-11-27
+## Checked state on 2026-12-04
 
 | Component | Latest found | Evidence and limits |
 | --- | --- | --- |
-| Unity CLI | `1.1.0` | Local CLI reports 1.0.0. The live update feed confirms 1.1.0, and `unity changelog --target 1.1.0` documents its changes. |
-| `com.unity.pipeline` | `1.0.1` | Live registry and 1.0 changelog agree. The patch updates Auto Tick for background Editor callbacks. Live Editor/Player validation is pending. |
+| Unity CLI | `1.3.0` | The installed CLI and live feed agree. Use `unity changelog --target 1.3.0` for its changes and check the needed command's help. |
+| `com.unity.pipeline` | `1.0.1` | The registry and package changelog agree. Scene command help and the open scene inventory were checked on Unity 6000.0.40f1. The restore and reopen sequence was reviewed against the command schema. |
 | Unity Editor | Unity 6+ for Pipeline | Read `ProjectSettings/ProjectVersion.txt` and check package requirements. CLI 1.1 blocks package setup on Unity 6000.5.0 through 6000.5.2. |
 
 This snapshot is not a permanent latest-version claim or a promise that all combinations work. The skill/plugin version in `VERSION` is a separate release track.
@@ -86,4 +86,4 @@ To deliberately select a specific available version, use the explicit install pi
 
 Allow UPM resolution, refresh and compilation to finish. Re-read the manifest/lock, inspect their diff, then verify `pipeline list`, target `status --until-ready` with a bounded timeout, and live command discovery. Import/compile failures are not success. If no Editor can be started within scope, report that files were updated but live validation is pending. See [Pipeline recovery and runtime guidance](pipeline-package.md).
 
-[Official CLI install and update guidance](https://docs.unity.com/en-us/unity-cli/use-unity-cli) · [CLI 1.1.0 changelog](https://public-cdn.cloud.unity3d.com/hub/prod/cli/1.1.0/CHANGELOG.md) · [Pipeline 1.0 changelog](https://docs.unity3d.com/Packages/com.unity.pipeline@1.0/changelog/CHANGELOG.html)
+[Official CLI install and update guidance](https://docs.unity.com/en-us/unity-cli/use-unity-cli) · [December CLI release notes](https://docs.unity.com/en-us/unity-cli/release-notes/2026/december) · [Pipeline 1.0 changelog](https://docs.unity3d.com/Packages/com.unity.pipeline@1.0/changelog/CHANGELOG.html)

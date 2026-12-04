@@ -67,4 +67,10 @@ With CLI 1.0.1, a bare invocation of `unity cache key` in an older generated Git
 
 CLI 1.1 generates `unity build --output` in new workflows. Existing `--output-path` remains an alias. For Cloud Build using a service account, set `UNITY_SERVICE_ACCOUNT_ID` and `UNITY_SERVICE_ACCOUNT_SECRET` through the CI secret store and supply the organization ID with `--cloud-org` and the project with `--cloud-project`.
 
+CLI 1.2's generated GitHub Actions workflows use `Unity-Technologies/setup-unity-cli@v1`, which can cache the CLI. Pin the action's `version` input for reproducible builds. To use floating licensing, set the repository variable `UNITY_LICENSE_SERVER`. Supply the `UNITY_LICENSING_SERVER_API_KEY` secret if the server requires client authentication. `UNITY_DOWNLOAD_CACHE` or `downloadCache` config controls reuse of verified Editor and module installers, separately from the action's CLI cache.
+
+CLI 1.3 adds `ci init --container` for GitHub Actions. Review with `--dry-run`. The generated workflow builds `StandaloneLinux64` in Unity's `unity/editor-base` image and requires Unity 6000.7+, a self-hosted Linux x64 runner and a reachable floating license server.
+
+[December CLI release notes](https://docs.unity.com/en-us/unity-cli/release-notes/2026/december) · [Setup Unity CLI action](https://github.com/Unity-Technologies/setup-unity-cli)
+
 The `test`, `build` and `run` flags were checked locally with CLI 1.0.0 on 2026-11-13. For binary-matched details use `unity skill show --path references/build-run-test.md`. [CLI reference](https://docs.unity.com/en-us/unity-cli/unity-cli-reference)

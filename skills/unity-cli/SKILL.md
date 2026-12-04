@@ -2,12 +2,12 @@
 name: unity-cli
 description: Manage Unity Editors, modules, projects, builds and tests with the standalone Unity CLI, and drive running Editors or Players through Unity Pipeline. Use for Unity terminal automation, CLI troubleshooting and CI setup; ordinary source edits alone do not require the CLI.
 metadata:
-  version: "1.7.0"
+  version: "1.8.0"
 ---
 
 # Unity CLI
 
-Use the installed binary's help and the connected Pipeline package's schema as authoritative. On 2026-11-27 the live feeds reported CLI 1.1.0 and Pipeline 1.0.1. The installed CLI reported 1.0.0. CLI 1.1 guidance follows Unity's CLI changelog and Pipeline guidance follows Unity's package documentation. Live Editor/Player validation is pending. Check the intended project's resolved version separately.
+Use the installed binary's help and the connected Pipeline package's schema as authoritative. On 2026-12-04 the live feeds reported CLI 1.3.0 and Pipeline 1.0.1. The installed CLI reported 1.3.0. Scene command help and inventory were checked on a live Editor. Check the intended project's resolved version separately.
 
 ## Resolve and inspect
 
@@ -43,6 +43,7 @@ For installation/update of this skill plugin itself, use the host's native marke
 | Version correctness/freshness, CLI installation/update, Pipeline installation/update | [Versions and setup](references/versions-and-setup.md) |
 | Editors, modules, projects, authentication, migration or diagnostics | [Command guide](references/command-guide.md) |
 | Live Editor/Player commands, custom commands, package setup or Method Reload | [Pipeline guide](references/pipeline-package.md) |
+| Restoring an open scene from Git and reopening it in Unity | [Scene restore](references/scene-restore.md) |
 | MCP clients, tool grouping/filtering, managed CLI tools or command discovery | [MCP and tools](references/mcp-and-tools.md) |
 | Builds, tests, reports, sharding, detached jobs or CI | [CI and validation](references/ci-and-validation.md) |
 | Play-mode verification, screenshots and console checks | [Play-mode loop](references/playmode-verification.md) |
@@ -54,6 +55,7 @@ For installation/update of this skill plugin itself, use the host's native marke
 - Before persistent Editor/asset/settings mutations, inspect source-control changes and resolve the exact objects or paths. Preserve unrelated work. Discover the command schema and declared effects; use exposed `dry-run` and `confirm` gates for authorized changes. Not every additive command has those flags.
 - Prefer registered Pipeline commands for supported authoring operations. Treat `script eval` as arbitrary C# execution. Use the narrowest code and verify its effects.
 - Target the intended checkout explicitly with `--project-path`. Never borrow an Editor on a sibling worktree. Runtime selectors target Players and take precedence over project selection; avoid mixing them.
+- When restoring an open `.unity` file from Git, check the Editor's dirty state, unload the target before Git changes the file, and reopen the restored scene immediately through Unity. Verify the loaded scene before more Editor work. Follow the [scene restore steps](references/scene-restore.md) to preserve additive scenes and avoid the Reload dialog.
 - Keep port descriptors, bearer tokens, service-account secrets, license serials and signing credentials out of chat, logs and commits. Let the user finish interactive login. Bug-report uploads require explicit scope.
 
 ## Verify completion

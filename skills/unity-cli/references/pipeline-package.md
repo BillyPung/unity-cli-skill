@@ -34,7 +34,7 @@ Flat names from 0.4, such as `editor_status` and `runtime_status`, no longer red
 
 CLI 1.0 supports `--port`, `--pid`, and `--instance` for explicit Editor selection. For worktrees always target the owning project. Listings use `--group-by`; Pipeline 1.0 refuses the old `group_by` key. Listing filters, detail and paging reduce large responses. CLI 1.0 also reads command help directly from the Editor, for example `unity command --project-path <absolute-project> component get_fields --help`.
 
-Put Pipeline arguments after `--` to prevent collisions with CLI flags. In the 1.0 schema both the CLI timeout and `script eval`'s `timeout` are seconds; code helpers such as `Wait.Until(..., timeoutMs: ...)` use milliseconds. An eval request timing out can leave the script running detached; inspect existing work before retrying. Prefer an explicit detached job for long waits. Inspect the live schema for other timeout contracts.
+Put Pipeline arguments after `--` to prevent collisions with CLI flags. In the 1.0 schema both the CLI timeout and `script eval`'s `timeout` are seconds. Code helpers such as `Wait.Until(..., timeoutMs: ...)` use milliseconds. Track long cooperative work as a detached job. An eval can continue after timeout and keep the Editor busy. Use the [long-running work rules](long-running-editor-work.md) for workload limits, cancellation verification and recovery.
 
 ### Editor targeting and recovery in CLI 1.1
 

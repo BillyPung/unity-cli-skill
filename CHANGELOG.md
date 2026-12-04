@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.9.0 — 2026-12-04
+
+- Add safeguards for heavy Pipeline work, including workload estimates, bounded batches and progress checkpoints.
+- Explain cooperative cancellation, how to verify that work stopped after a timeout, and when measurements justify relaxing batch limits or using the active Editor.
+
 ## 1.8.0 — 2026-12-04
 
 - Add a Git restore workflow that unloads the target scene before the file changes, then reopens it directly in Unity.

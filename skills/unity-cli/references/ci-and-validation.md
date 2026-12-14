@@ -36,6 +36,10 @@ Pipeline test exit 0 means passed tests, 2 means invalid arguments or no matchin
 
 [Pipeline build and test reference](https://docs.unity3d.com/Packages/com.unity.pipeline@1.0/manual/commands/build-and-compilation.html)
 
+Pipeline 1.1 refuses test runs with unsaved scenes or an open Prefab Mode until they are resolved. The explicit `--save` option can save other unsaved assets as part of saving scenes. Keep that option within the authorized save scope. Pipeline builds can also refuse dirty scenes or prefabs, compilation in progress, or compile errors. Treat a refusal as a preflight result.
+
+In 1.1, when `test run` or `script recompile` returns an `operation`, use `operation.status.command` and `operation.status.args` to poll that operation through reload. Check the terminal outcome and failure fields. Keep `--mode playmode --async-tests true` for live Play Mode tests. [Waiting across reloads](https://docs.unity3d.com/Packages/com.unity.pipeline@1.1/manual/commands/wait.html#waiting-across-a-domain-reload)
+
 ## Build and batch
 
 Discover `--list-targets` and `--list-profiles`. Unity 6 build profiles support package/partner platforms absent from the target list. `--create-profile` writes an asset; listing is read-only. Without a custom execute method, supported built-in builds need an output destination. With `--execute-method`, the project's method must honor the forwarded output contract. Verify artifacts and provenance, not just exit status.
@@ -43,6 +47,8 @@ Discover `--list-targets` and `--list-profiles`. Unity 6 build profiles support 
 In CLI 1.0 prefer top-level `build --output <path>`/`-o` over the older `--output-path` alias. This rename does not change Pipeline capture/build command parameters. CLI 1.0 fixes builds routed through an already open Pipeline 1.0 Editor and fails with exit 6 when Unity exits 0 but produces neither a logged build result nor output. Check the requested artifact even when the process exits cleanly.
 
 Pipeline 1.0 refuses a Build Profile that is missing, cannot activate, or targets a different platform. Its build uses the profile's scene list, and a valid `dry-run` reports the target and scenes. Review that preview instead of assuming the current Editor settings are the requested build.
+
+In Pipeline 1.1, `build status` returns a summary and `reportPath`. Read the full report when it is reachable or export it with `build export_status` and a scoped destination. The export command requires `confirm` and supports `dry-run`. A `refused` result can contain `lastBuild` from an earlier run. Check the requested build ID and verify the new artifact. [Pipeline 1.1 build and test reference](https://docs.unity3d.com/Packages/com.unity.pipeline@1.1/manual/commands/build-and-compilation.html)
 
 `run` supplies batch-mode lifecycle; do not mechanically repeat direct Editor `-batchmode/-quit` flags. With `run --command`, arguments after `--` bind to the registered command instead of reaching the Editor. Check current grouped-name syntax locally.
 

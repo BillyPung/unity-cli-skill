@@ -1,11 +1,11 @@
 # Versions, installation and updates
 
-## Checked state on 2026-12-04
+## Checked state on 2026-12-14
 
 | Component | Latest found | Evidence and limits |
 | --- | --- | --- |
 | Unity CLI | `1.3.0` | The installed CLI and live feed agree. Use `unity changelog --target 1.3.0` for its changes and check the needed command's help. |
-| `com.unity.pipeline` | `1.0.1` | The registry and package changelog agree. Scene command help and the open scene inventory were checked on Unity 6000.0.40f1. The restore and reopen sequence was reviewed against the command schema. |
+| `com.unity.pipeline` | `1.1.0` | The registry and 1.1 changelog agree. Pipeline 1.1 guidance is based on the documentation. Earlier live scene command checks used Pipeline 1.0.1 on Unity 6000.0.40f1. |
 | Unity Editor | Unity 6+ for Pipeline | Read `ProjectSettings/ProjectVersion.txt` and check package requirements. CLI 1.1 blocks package setup on Unity 6000.5.0 through 6000.5.2. |
 
 This snapshot is not a permanent latest-version claim or a promise that all combinations work. The skill/plugin version in `VERSION` is a separate release track.
@@ -18,7 +18,7 @@ This snapshot is not a permanent latest-version claim or a promise that all comb
 4. Compare versions with SemVer. For example, stable CLI `1.0.0` follows `1.0.0-beta.17`, and stable Pipeline `1.0.0` follows `1.0.0-pre.1` and `0.10.0-exp.1`. Preserve deliberate team pins and check the features needed by the task. A stable package label does not make every workflow stable: Runtime Pipeline remains experimental in 1.0.
 5. Discover the running package's command schema and confirm the exact target with `unity status --project-path <absolute-project> --format json`. A current package can still be unavailable because it has not compiled/loaded.
 
-Report installed, requested/resolved and latest available versions with the check date and CLI update channel. Report freshness as unknown when a feed fails. Use `unity changelog --target <version>` for version-specific CLI changes, especially when the public release-notes index trails the feed. For Pipeline changes check the registry, then open the matching versioned manual and changelog. The `@latest` redirect points to the 1.0 manual, which covers patch 1.0.1. Check existing prerelease pins against the project's version policy before changing them.
+Report installed, requested/resolved and latest available versions with the check date and CLI update channel. Report freshness as unknown when a feed fails. Use `unity changelog --target <version>` for version-specific CLI changes, especially when the public release-notes index trails the feed. For Pipeline changes check the registry, then open the matching versioned manual and changelog. As of 2026-12-14, `@latest` points to the 1.1 manual. Check existing prerelease pins against the project's version policy before changing them.
 
 ## Install Unity CLI
 
@@ -61,9 +61,13 @@ Prefer explicit JSON for version checks and dry runs across versions. With 1.0.1
 
 Require a compatible Editor and a recoverable source-control state. Read `pipeline install --help` and `pipeline upgrade --help`. The local CLI 1.0 uses `--version`. Some older binaries used `--package-version`. Preserve existing Git and local dependencies unless the requested change includes replacing their source.
 
-CLI 1.1 refuses Pipeline install or upgrade on Unity 6000.5.0 through 6000.5.2 with exit 6 and `PIPELINE_EDITOR_UNSUPPORTED` before changing the manifest. Pipeline cannot start on those releases. Check the project pin and plan an Editor update to 6000.5.3f1 or later on that release line when authorized. CLI 1.1 accepts `--force` for both commands, but the flag only bypasses the check.
+CLI 1.1 added an install and upgrade check for Unity 6000.5.0 through 6000.5.2 because the package could fail to start. The check returns exit 6 / `PIPELINE_EDITOR_UNSUPPORTED` before changing the manifest. The CLI recommends 6000.5.3f1 or later on that release line. Plan any Editor update within the project's version policy. `--force` bypasses the check and leaves compatibility to verify.
+
+Pipeline 1.1.0 fixes a port-file issue on Unity 6000.5. Check whether the installed CLI still applies its compatibility check before changing an Editor pin or using `--force`. [Pipeline 1.1 changelog](https://docs.unity3d.com/Packages/com.unity.pipeline@1.1/changelog/CHANGELOG.html)
 
 CLI 1.1 Pipeline install and upgrade can also install or update Unity's official `unity-pipeline` agent skill for the invoking agent and clients that already have a Unity skill. Edited copies are preserved. For a package-only request, add `--no-skill` after confirming it in help. On CLI 1.0, omit that flag. Update this repository's skill through its own marketplace.
+
+Pipeline 1.1 ships the matching Unity-authored `unity-pipeline` skill in the package. Where available, use `editor skill_info` to inspect its status.
 
 Before a 0.x → 1.0 upgrade, review the [migration changes](pipeline-package.md#pipeline-10-migration): removed aliases/parameter spellings, direct eval values, and changed Pipeline test results/exit codes. Update dependent scripts as part of the authorized migration. An older CLI that sends removed keys can fail with `INVALID_COMMAND_ARGS`; check its version and help rather than silently downgrading the project.
 
@@ -86,4 +90,4 @@ To deliberately select a specific available version, use the explicit install pi
 
 Allow UPM resolution, refresh and compilation to finish. Re-read the manifest/lock, inspect their diff, then verify `pipeline list`, target `status --until-ready` with a bounded timeout, and live command discovery. Import/compile failures are not success. If no Editor can be started within scope, report that files were updated but live validation is pending. See [Pipeline recovery and runtime guidance](pipeline-package.md).
 
-[Official CLI install and update guidance](https://docs.unity.com/en-us/unity-cli/use-unity-cli) · [December CLI release notes](https://docs.unity.com/en-us/unity-cli/release-notes/2026/december) · [Pipeline 1.0 changelog](https://docs.unity3d.com/Packages/com.unity.pipeline@1.0/changelog/CHANGELOG.html)
+[Official CLI install and update guidance](https://docs.unity.com/en-us/unity-cli/use-unity-cli) · [December CLI release notes](https://docs.unity.com/en-us/unity-cli/release-notes/2026/december) · [Pipeline 1.1 changelog](https://docs.unity3d.com/Packages/com.unity.pipeline@1.1/changelog/CHANGELOG.html)

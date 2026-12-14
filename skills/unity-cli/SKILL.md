@@ -2,12 +2,12 @@
 name: unity-cli
 description: Manage Unity Editors, modules, projects, builds and tests with the standalone Unity CLI, and drive running Editors or Players through Unity Pipeline. Use for Unity terminal automation, CLI troubleshooting and CI setup; ordinary source edits alone do not require the CLI.
 metadata:
-  version: "1.9.0"
+  version: "1.8.1"
 ---
 
 # Unity CLI
 
-Use the installed binary's help and the connected Pipeline package's schema as authoritative. On 2026-12-04 the live feeds reported CLI 1.3.0 and Pipeline 1.0.1. The installed CLI reported 1.3.0. Scene command help and inventory were checked on a live Editor. Check the intended project's resolved version separately.
+Use the installed binary's help and the connected Pipeline package's schema as authoritative. On 2026-12-14 the live feeds reported CLI 1.3.0 and Pipeline 1.1.0. The installed CLI reported 1.3.0. Pipeline 1.1 guidance follows the manual and changelog. Earlier live scene command checks used 1.0.1. Check the intended project's resolved version.
 
 ## Resolve and inspect
 

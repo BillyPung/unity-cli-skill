@@ -1,8 +1,8 @@
 # Unity Pipeline
 
-Documentation baseline is `com.unity.pipeline` 1.0.1. Live commands require a compatible Unity 6+ Editor and a compiled package. Check the 6000.5.0–6000.5.2 compatibility exception and any feature-specific Editor requirements. Preserve existing project pins. Runtime Pipeline remains experimental for desktop Players.
+Documentation baseline is `com.unity.pipeline` 1.1.0. Live commands require a compatible Unity 6+ Editor and a compiled package. Check the CLI's 6000.5.0–6000.5.2 installation check and features that require newer Editors. Preserve existing project pins. Runtime Pipeline remains experimental for desktop Players.
 
-The live registry confirmed 1.0.1 as latest on 2026-12-04. This patch fixes `EditorApplication.delayCall` processing when Auto Tick is enabled and the Editor is unfocused or minimized. Live Editor/Player validation is pending. [Versions and setup](versions-and-setup.md) · [Pipeline changelog](https://docs.unity3d.com/Packages/com.unity.pipeline@1.0/changelog/CHANGELOG.html)
+The live registry confirmed 1.1.0 as latest on 2026-12-14. The versioned manual and changelog were reviewed. Live 1.1 Editor/Player validation is pending. [Versions and setup](versions-and-setup.md) · [Pipeline 1.1 changelog](https://docs.unity3d.com/Packages/com.unity.pipeline@1.1/changelog/CHANGELOG.html)
 
 ## Installation and discovery
 
@@ -65,11 +65,23 @@ The following changes from 0.10 also apply:
 
 [Pipeline 1.0 release notes](https://docs.unity3d.com/Packages/com.unity.pipeline@1.0/changelog/CHANGELOG.html) · [Script commands](https://docs.unity3d.com/Packages/com.unity.pipeline@1.0/manual/commands/scripts.html) · [Connectivity and capabilities](https://docs.unity3d.com/Packages/com.unity.pipeline@1.0/manual/connectivity.html)
 
+## Pipeline 1.1 changes
+
+- `asset refresh` imports project-wide disk changes. Check for unrelated changes before using it. If it starts a compile, wait through reload. For scene restores, unload the target before Git or refresh and then reopen it. `scene open` and `scene create` refuse to replace dirty work by default and offer explicit `save` and `discard` options. [Scene restore workflow](scene-restore.md)
+- `editor status` includes `sceneDirty` and `foreground`. Use `scene list_open` for per-scene state. Limit scene or prefab inspection with `scene get_hierarchy` using `path` or `root`, plus `depth` and `include-components` as needed.
+- Project settings setters report `saved` and can leave updates only in memory. Inspect the result. `editor save_project` saves all unsaved assets and project settings, so use it when that wider save is in scope. Use the scene save commands for scene files. Verify the persisted diff.
+- Auto Tick starts off. The 1.1 Profiler recorder enables it during recording and can stop after `stall-seconds` with no new frame. Check capture status and frame counts. Ordinary Auto Tick does not simulate Play Mode frames by itself.
+- A destructive terrain restore workflow is available only on Unity 7000.0.0a12 or later. Check the live schema and snapshot scope before using it. `script eval` and direct `script.methodreload reload` refuse IL2CPP Players. Editor-side `script.methodreload reload_player` remains available for supported pushes, waits for the Players to apply the change, and runs outside `job batch`.
+
+[Pipeline 1.1 changelog](https://docs.unity3d.com/Packages/com.unity.pipeline@1.1/changelog/CHANGELOG.html) · [Pipeline 1.1 manual](https://docs.unity3d.com/Packages/com.unity.pipeline@1.1/manual/index.html)
+
 ## Mutation and batch handling
 
 Resolve stable object/asset identities and inspect source-control state first. Read the catalog's read-only, destructive and idempotent effects as metadata about the command, not user authorization. Destructive/overwriting commands may expose `dry-run` and `confirm`; preview takes precedence. Additive commands may expose neither. Inspect the exit code and any available result/envelope; failures can still carry useful results, as with `test status`. Batch timeout now uses 14 instead of generic failure 6.
 
 `job batch` executes several operations with references and Undo grouping. Validate its documented limitations: filesystem, package, bake and settings writes are not all rollbackable. Keep writes under the configured authoring root; do not widen it to work around a failed path check. Poll async build/test/package/bake status to completion.
+
+In 1.1 a transactional batch accepts read-only commands and commands declared `Revertible`. The latter declaration requires complete Undo coverage. Component setters can be revertible for a scene instance, but an asset or prefab target is refused in a transactional batch. Treat `not_batchable_transactional` as a reason to review the operation and its recovery path. Scene open/create are excluded from all batches. A batch still runs in a single main-thread turn and can check time or cancellation only between operations. [Pipeline 1.1 batch reference](https://docs.unity3d.com/Packages/com.unity.pipeline@1.1/manual/commands/batch.html)
 
 See [mutation conventions](https://docs.unity3d.com/Packages/com.unity.pipeline@1.0/manual/safety-and-mutations.html) and [batch commands](https://docs.unity3d.com/Packages/com.unity.pipeline@1.0/manual/commands/batch.html).
 
@@ -95,7 +107,7 @@ Current setup uses Project Settings > Pipeline > Runtime and automatic `RuntimeP
 
 Pipeline 1.0 still documents experimental Runtime Pipeline support for desktop Players on Windows, macOS and Linux. Target a Player with `--runtime <process-name>` or `--runtime-path <descriptor-folder-or-bundle>` before the command group. For example, run `unity command --runtime MyGame.exe runtime status`. Check the Player's scripting backend, reachability, stripping and command availability. [Runtime setup](https://docs.unity3d.com/Packages/com.unity.pipeline@1.0/manual/runtime-setup.html)
 
-Method Reload uses `[MethodReload]` and `script.methodreload` commands. Editor compilation/push and IL-interpreter routes support workflows beyond the old Mono-only pattern; direct Roslyn compilation has platform constraints. In 1.0, Editor `script.methodreload reload` and `script run --mode hotpatch` refuse source outside `Assets/` and loaded packages; do not bypass the boundary. Removed attribute members include `MethodReloadAttribute.Id` and `MethodReloadOverrideMethodAttribute.Description`. For IL2CPP check preserved members and generated link.xml requirements. Verify reload status, then validate persistent source with a normal compilation/build; a reload is not that validation.
+Method Reload uses `[MethodReload]` and `script.methodreload` commands. Editor compilation/push and IL-interpreter routes support workflows beyond the old Mono-only pattern. In 1.1 IL2CPP Players have no Roslyn compiler for direct eval or reload. In 1.0 and later, Editor `script.methodreload reload` and `script run --mode hotpatch` refuse source outside `Assets/` and loaded packages. Removed attribute members include `MethodReloadAttribute.Id` and `MethodReloadOverrideMethodAttribute.Description`. For IL2CPP check preserved members and generated link.xml requirements. Verify reload status and validate persistent source with a normal compilation or build.
 
 [Method Reload](https://docs.unity3d.com/Packages/com.unity.pipeline@1.0/manual/method-reload.html)
 

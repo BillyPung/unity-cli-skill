@@ -92,12 +92,12 @@ Start a new chat/session if your client still shows the old version. These steps
 
 ## Supported versions
 
-Last checked **2026-12-04**.
+Last checked **2026-12-14**.
 
 | Component | Documented / checked baseline | Latest available when checked | Status |
 | --- | --- | --- | --- |
 | Unity CLI | **`1.3.0`**, installed and checked locally | **`1.3.0`**, confirmed by the live update feed | Covers 1.2 and 1.3 changes to CI, cloud build validation and Editor diagnostics. |
-| Unity Pipeline (`com.unity.pipeline`) | **`1.0.1`**, scene command help and inventory checked in a live Unity 6 Editor | **`1.0.1`**, confirmed by the live Unity package registry | The scene restore recipe still needs a live restore and reopen test. Runtime remains experimental for desktop Players. |
+| Unity Pipeline (`com.unity.pipeline`) | **`1.1.0`**, manual and changelog reviewed. Earlier live scene command checks used **`1.0.1`**. | **`1.1.0`**, confirmed by the live Unity package registry | Adds `asset refresh`, protects unsaved scenes and prefabs on open, and changes how settings and build reports are saved. Live 1.1 testing is pending. |
 | Unity Editor | **Unity 6+** is the Pipeline prerequisite | Use the project's pinned version | Check the chosen package's requirements; do not upgrade the Editor just to match this skill. |
 
 The marketplace plugin's own version is separate from the CLI, Pipeline and Editor versions. Newer releases may work, but the agent must discover their commands rather than assume the baseline still applies. Older versions may lack documented features.
@@ -124,7 +124,7 @@ The agent should:
 
 The skill includes concrete [CLI and Pipeline installation/update steps](skills/unity-cli/references/versions-and-setup.md). When setup or updating is requested, the agent should perform the authorized work and verify it. A check-only request should produce findings and a proposed change, without modifying installations or project packages.
 
-See Unity's [CLI install and update guide](https://docs.unity.com/en-us/unity-cli/use-unity-cli), [December CLI release notes](https://docs.unity.com/en-us/unity-cli/release-notes/2026/december) and [Pipeline 1.0 changelog](https://docs.unity3d.com/Packages/com.unity.pipeline@1.0/changelog/CHANGELOG.html).
+See Unity's [CLI install and update guide](https://docs.unity.com/en-us/unity-cli/use-unity-cli), [December CLI release notes](https://docs.unity.com/en-us/unity-cli/release-notes/2026/december) and [Pipeline 1.1 changelog](https://docs.unity3d.com/Packages/com.unity.pipeline@1.1/changelog/CHANGELOG.html).
 
 ## Try it
 
@@ -137,6 +137,8 @@ See Unity's [CLI install and update guide](https://docs.unity.com/en-us/unity-cl
 > Restore the named scene from the Git revision I specify. Unload it in Unity before restoring the file, then reopen it right away.
 
 The [scene restore workflow](skills/unity-cli/references/scene-restore.md) checks unsaved edits and preserves the rest of the open scene setup.
+
+For heavy Editor work, see the [bounded execution and cancellation guide](skills/unity-cli/references/long-running-editor-work.md).
 
 The skill discovers the commands exposed by your installed versions. See [supported versions](#supported-versions) for the dated baseline and latest-version evidence. A newer skill plugin does not require upgrading your project.
 
@@ -161,6 +163,6 @@ For maintenance, keep versions synchronized across manifests, catalogs, `VERSION
 
 ## References
 
-[Unity CLI](https://docs.unity.com/en-us/unity-cli/unity-cli-reference) · [Pipeline 1.0](https://docs.unity3d.com/Packages/com.unity.pipeline@1.0/manual/index.html) · [Claude marketplaces](https://code.claude.com/docs/en/plugin-marketplaces) · [OpenAI plugin packaging](https://developers.openai.com/plugins/build/plugins) · [OMP marketplaces](https://github.com/can1357/oh-my-pi/blob/main/docs/marketplace.md)
+[Unity CLI](https://docs.unity.com/en-us/unity-cli/unity-cli-reference) · [Pipeline 1.1](https://docs.unity3d.com/Packages/com.unity.pipeline@1.1/manual/index.html) · [Claude marketplaces](https://code.claude.com/docs/en/plugin-marketplaces) · [OpenAI plugin packaging](https://developers.openai.com/plugins/build/plugins) · [OMP marketplaces](https://github.com/can1357/oh-my-pi/blob/main/docs/marketplace.md)
 
 MIT licensed. Unity binaries and third-party documentation are not bundled.

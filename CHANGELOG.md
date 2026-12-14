@@ -1,9 +1,10 @@
 # Changelog
 
-## 1.9.0 — 2026-12-04
+## 1.8.1 — 2026-12-14
 
 - Add safeguards for heavy Pipeline work, including workload estimates, bounded batches and progress checkpoints.
 - Explain cooperative cancellation, how to verify that work stopped after a timeout, and when measurements justify relaxing batch limits or using the active Editor.
+- Review Pipeline 1.1.0 and update scene restore, dirty-state handling, readiness, build reports and rollback guidance. Unity CLI remains 1.3.0.
 
 ## 1.8.0 — 2026-12-04
 
